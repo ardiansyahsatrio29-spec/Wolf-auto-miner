@@ -3,83 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b0f">
-<title>WOLF AUTO MINER</title>
+<title>WOLF AUTO MINER — Free Reward</title>
 <style>
-:root{color-scheme:dark;--bg:#090b0f;--panel:#121720;--line:#263140;--green:#9be15d;--muted:#9aa6b2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18241b 0,#090b0f 48%);color:#f3f6f8;font:16px system-ui,Arial,sans-serif;min-height:100vh}
-main{width:min(760px,92vw);margin:34px auto;padding-bottom:40px}.brand{display:flex;align-items:center;gap:13px;margin-bottom:25px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#c5f47a,#4f8d35);display:grid;place-items:center;color:#071006;font-size:25px;font-weight:900}.brand h1{font-size:22px;letter-spacing:1.5px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:1px}
-.card{background:rgba(18,23,32,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0003}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:13px}.value{font-size:26px;font-weight:750;overflow-wrap:anywhere}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
-button{border:0;border-radius:12px;background:var(--green);color:#10170b;font-weight:800;padding:14px 18px;font-size:15px;cursor:pointer;width:100%;margin-top:15px}button.secondary{background:#263140;color:#f3f6f8}button:disabled{opacity:.55;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#0c1118;border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{display:block;font-size:18px;margin-top:6px}
-.notice{border-left:3px solid #e5b84b;background:#241f12;padding:14px;border-radius:8px;color:#f5e8c4;font-size:13px;line-height:1.55}.ok{color:var(--green)}.error{color:#ff9b9b}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px;line-height:1.6}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.value{font-size:21px}}
+:root{color-scheme:dark;--bg:#090b10;--panel:#141923;--line:#273142;--muted:#9aa7b8;--white:#f4f7fb;--accent:#a8f05a;--warn:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:22px 15px 45px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:20px}.wolf{width:46px;height:46px;border:2px solid var(--accent);border-radius:14px;display:grid;place-items:center;font-weight:900;color:var(--accent);font-size:22px}
+h1{font-size:21px;margin:0}header p{margin:3px 0;color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--accent);color:#10150b;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#263244;color:var(--white);border:1px solid #3a485c}
+button:disabled{opacity:.5;cursor:not-allowed}
+.stat{font-size:20px;font-weight:800;overflow-wrap:anywhere}.tag{font-size:11px;color:var(--accent);border:1px solid #536b3c;border-radius:99px;padding:4px 8px}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #354255;background:#0d121a;color:var(--white);margin:6px 0 12px;font:inherit}
+label{font-size:13px;color:#cbd5e1} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0}
+.item strong{display:block;margin-bottom:4px}.item a{color:var(--accent);font-size:13px;overflow-wrap:anywhere}
+.item select{max-width:190px;margin:8px 0 0}
+.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#282316;color:#f5e6bb;border-radius:7px;font-size:13px}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stat{font-size:17px}}
 </style>
 </head>
 <body>
 <main>
-  <header class="brand">
-    <div class="logo">W</div>
-    <div><h1>WOLF AUTO MINER</h1><p>WALLET CONNECTION DASHBOARD</p></div>
-    <span class="pill" style="margin-left:auto">BETA</span>
-  </header>
+<header><div class="wolf">W</div><div><h1>WOLF AUTO MINER</h1><p>FREE REWARD MODE · Dashboard komunitas</p></div><span class="tag">MODAL Rp0</span></header>
 
-  <section class="card">
-    <div class="row"><div><div class="muted small">STATUS WALLET</div><div class="value" id="walletStatus">Belum terhubung</div></div><span class="pill" id="networkPill">Network: —</span></div>
-    <button id="connectBtn">Connect MetaMask</button>
-    <button class="secondary" id="switchBtn" hidden>Ganti ke Polygon</button>
-    <p class="muted small" id="walletAddress" style="overflow-wrap:anywhere;margin-bottom:0">Hubungkan wallet melalui browser MetaMask.</p>
-  </section>
+<section class="panel">
+ <div class="row"><h2>1. Koneksi MetaMask</h2><button id="connect">Hubungkan MetaMask</button></div>
+ <p class="muted">Status: <strong id="status">Belum diperiksa</strong></p>
+ <div class="grid">
+  <div><div class="muted">Alamat wallet</div><div class="stat" id="address">—</div></div>
+  <div><div class="muted">Jaringan</div><div class="stat" id="network">—</div></div>
+ </div>
+ <p class="muted">Saldo native: <strong id="balance">—</strong></p>
+</section>
 
-  <section class="grid">
-    <div class="stat"><span class="muted small">Saldo native token</span><strong id="balance">—</strong><span class="muted small" id="symbol">Belum tersedia</span></div>
-    <div class="stat"><span class="muted small">Status mining</span><strong class="error">Tidak aktif</strong><span class="muted small">Belum ada miner/pool terverifikasi</span></div>
-  </section>
+<section class="panel">
+ <h2>2. Daftar peluang reward</h2>
+ <p class="muted">Tambahkan kampanye testnet, quest, atau faucet yang sudah kamu periksa keasliannya. Dashboard ini tidak menjamin reward.</p>
+ <div id="opportunities"><div class="empty">Belum ada peluang yang ditambahkan.</div></div>
+ <button class="secondary" id="showForm">+ Tambah peluang</button>
+ <div id="formWrap" hidden>
+  <label>Nama proyek / kampanye</label><input id="project" placeholder="Contoh: Nama proyek">
+  <label>Link resmi</label><input id="url" type="url" placeholder="https://...">
+  <label>Jenis aktivitas</label><select id="kind"><option>Testnet</option><option>Quest / Airdrop</option><option>Faucet</option><option>Learn & Earn</option></select>
+  <label>Catatan / syarat</label><textarea id="notes" rows="2" placeholder="Tulis syarat, biaya gas, dan catatan keamanan"></textarea>
+  <button id="save">Simpan peluang</button> <button class="secondary" id="cancel">Batal</button>
+ </div>
+</section>
 
-  <section class="card">
-    <h3 style="margin:0 0 12px">Aktivitas WOLF</h3>
-    <div class="row small"><span class="muted">Koneksi wallet</span><span id="connectionState">Menunggu</span></div>
-    <div class="row small" style="margin-top:12px"><span class="muted">Jaringan</span><span id="networkName">Belum diketahui</span></div>
-    <div class="row small" style="margin-top:12px"><span class="muted">Hashrate</span><span>—</span></div>
-    <div class="row small" style="margin-top:12px"><span class="muted">Hasil mining</span><span>—</span></div>
-  </section>
+<section class="panel">
+ <h2>3. Catatan reward diterima</h2>
+ <div class="grid">
+  <div><label>Nama token / reward</label><input id="rewardName" placeholder="Contoh: TOKEN"></div>
+  <div><label>Jumlah diterima</label><input id="rewardAmount" placeholder="Contoh: 5"></div>
+ </div>
+ <label>Link bukti transaksi (opsional)</label><input id="rewardProof" placeholder="https://polygonscan.com/tx/...">
+ <button id="addReward">Catat reward</button>
+ <div id="rewards"><div class="empty">Belum ada reward yang dicatat.</div></div>
+</section>
 
-  <section class="card">
-    <div class="notice"><b>Penting — ini bukan mesin mining.</b><br>Halaman ini hanya menghubungkan MetaMask dan membaca alamat, jaringan, serta saldo publik. MetaMask tidak menambang crypto. Polygon juga tidak memakai mining Proof-of-Work. Jangan pernah memasukkan seed phrase/private key atau menyetujui transaksi yang tidak kamu pahami.</div>
-    <p class="muted small" style="line-height:1.6;margin-bottom:0">Koneksi hanya meminta izin melihat alamat wallet. Tidak ada transaksi, deposit, atau biaya yang diminta oleh halaman ini.</p>
-  </section>
-  <footer>WOLF AUTO MINER • Dashboard koneksi wallet<br>Jangan bagikan Secret Recovery Phrase kepada siapa pun.</footer>
+<div class="notice"><strong>Keamanan:</strong> Jangan pernah memasukkan seed phrase atau private key. Jangan menyetujui transaksi yang tidak kamu pahami. Hindari situs yang meminta deposit untuk membuka “reward gratis”. Saldo 0 POL berarti transaksi di Polygon mungkin memerlukan gas; jangan deposit hanya karena diminta oleh situs.</div>
+<p class="muted">Catatan penting: halaman ini adalah pengelola peluang dan catatan reward, bukan mesin mining. Situs GitHub Pages tidak bisa menghasilkan crypto otomatis. Polygon menggunakan Proof of Stake, bukan mining Proof of Work.</p>
+<footer>WOLF AUTO MINER · Data daftar peluang dan reward disimpan di browser perangkat ini.</footer>
 </main>
 <script>
-(() => {
- const $ = id => document.getElementById(id);
- const polygon = {chainId:'0x89', chainName:'Polygon', nativeCurrency:{name:'POL',symbol:'POL',decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']};
- const short = a => a ? a.slice(0,6)+'…'+a.slice(-4) : '';
- const setStatus = (msg, cls='') => { $('walletStatus').textContent=msg; $('walletStatus').className='value '+cls; };
- async function refresh(){
-   if(!window.ethereum) return;
-   const accounts=await window.ethereum.request({method:'eth_accounts'});
-   if(!accounts.length){setStatus('Belum terhubung');$('walletAddress').textContent='Hubungkan wallet melalui browser MetaMask.';$('balance').textContent='—';$('symbol').textContent='Belum tersedia';$('connectionState').textContent='Menunggu';return;}
-   const account=accounts[0], chainId=await window.ethereum.request({method:'eth_chainId'});
-   const network=chainId==='0x89'?'Polygon':chainId==='0x1'?'Ethereum Mainnet':'Chain ID '+parseInt(chainId,16);
-   const bal=await window.ethereum.request({method:'eth_getBalance',params:[account,'latest']});
-   const native=Number(BigInt(bal))/1e18;
-   setStatus('Terhubung','ok');$('walletAddress').textContent=account;$('networkPill').textContent='Network: '+network;$('networkName').textContent=network;$('balance').textContent=native.toFixed(6);$('symbol').textContent=chainId==='0x89'?'POL':'ETH';$('connectionState').textContent='Aktif';$('switchBtn').hidden=chainId==='0x89';
- }
- $('connectBtn').addEventListener('click',async()=>{
-   if(!window.ethereum){setStatus('MetaMask tidak terdeteksi','error');$('walletAddress').textContent='Buka halaman ini dari browser MetaMask di Android, atau instal MetaMask dari sumber resmi.';return;}
-   try{$('connectBtn').disabled=true;await window.ethereum.request({method:'eth_requestAccounts'});await refresh();}
-   catch(e){setStatus('Koneksi dibatalkan/gagal','error');$('walletAddress').textContent=e.message||'Permintaan koneksi tidak berhasil.';}
-   finally{$('connectBtn').disabled=false;}
+const $=id=>document.getElementById(id);
+const key='wolf_free_reward_v1';
+let data={opportunities:[],rewards:[]};
+try{data=JSON.parse(localStorage.getItem(key))||data}catch(e){}
+function persist(){localStorage.setItem(key,JSON.stringify(data));render()}
+function short(s){return s?s.slice(0,6)+'…'+s.slice(-4):'—'}
+function render(){
+ const o=$('opportunities');o.innerHTML='';
+ if(!data.opportunities.length)o.innerHTML='<div class="empty">Belum ada peluang yang ditambahkan.</div>';
+ data.opportunities.forEach((x,i)=>{
+  const d=document.createElement('div');d.className='item';
+  const title=document.createElement('strong');title.textContent=x.project+' · '+x.kind;
+  const note=document.createElement('div');note.className='muted';note.textContent=x.notes||'Tidak ada catatan';
+  const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.url;
+  const sel=document.createElement('select');['Belum mulai','Sedang dikerjakan','Selesai','Tidak memenuhi syarat'].forEach(v=>{let op=document.createElement('option');op.textContent=v;op.selected=x.state===v;sel.append(op)});
+  sel.addEventListener('change',()=>{data.opportunities[i].state=sel.value;persist()});
+  const del=document.createElement('button');del.className='secondary';del.textContent='Hapus';del.style.marginLeft='8px';del.onclick=()=>{data.opportunities.splice(i,1);persist()};
+  d.append(title,note,a,document.createElement('br'),sel,del);o.append(d);
  });
- $('switchBtn').addEventListener('click',async()=>{
-   if(!window.ethereum)return;
-   try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:polygon.chainId}]});}
-   catch(e){if(e.code===4902){try{await window.ethereum.request({method:'wallet_addEthereumChain',params:[polygon]});}catch(err){$('walletAddress').textContent=err.message;}}else{$('walletAddress').textContent=e.message||'Gagal mengganti jaringan.';}}
-   await refresh();
- });
- if(window.ethereum){window.ethereum.on?.('accountsChanged',refresh);window.ethereum.on?.('chainChanged',refresh);refresh().catch(()=>{});}
-})();
+ const r=$('rewards');r.innerHTML='';
+ if(!data.rewards.length)r.innerHTML='<div class="empty">Belum ada reward yang dicatat.</div>';
+ data.rewards.forEach((x,i)=>{const d=document.createElement('div');d.className='item';const b=document.createElement('strong');b.textContent=x.amount+' '+x.name;const n=document.createElement('div');n.className='muted';n.textContent=x.proof||'Bukti transaksi belum ditambahkan';d.append(b,n);r.append(d)});
+}
+$('connect').onclick=async()=>{
+ if(!window.ethereum){$('status').textContent='MetaMask tidak terdeteksi. Buka halaman ini dari browser MetaMask.';return}
+ try{
+  const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
+  const chain=await window.ethereum.request({method:'eth_chainId'});
+  const bal=await window.ethereum.request({method:'eth_getBalance',params:[accounts[0],'latest']});
+  const n=Number(BigInt(bal))/1e18;
+  const names={'0x89':'Polygon','0x1':'Ethereum','0x2105':'Base','0xa':'Optimism','0xa4b1':'Arbitrum'};
+  $('address').textContent=short(accounts[0]);
+  $('network').textContent=names[chain]||chain;
+  $('balance').textContent=n.toFixed(6)+' '+(chain==='0x89'?'POL':'native token');
+  $('status').textContent='Terhubung';
+ }catch(e){$('status').textContent=e.code===4001?'Koneksi ditolak di MetaMask':'Gagal: '+e.message}
+};
+$('showForm').onclick=()=>{$('formWrap').hidden=false};
+$('cancel').onclick=()=>{$('formWrap').hidden=true};
+$('save').onclick=()=>{
+ const project=$('project').value.trim(),url=$('url').value.trim();
+ try{const u=new URL(url);if(!['https:'].includes(u.protocol))throw Error()}catch(e){alert('Masukkan link HTTPS yang valid.');return}
+ if(!project){alert('Isi nama proyek terlebih dahulu.');return}
+ data.opportunities.push({project,url,kind:$('kind').value,notes:$('notes').value.trim(),state:'Belum mulai'});
+ ['project','url','notes'].forEach(id=>$(id).value='');$('formWrap').hidden=true;persist();
+};
+$('addReward').onclick=()=>{
+ const name=$('rewardName').value.trim(),amount=$('rewardAmount').value.trim(),proof=$('rewardProof').value.trim();
+ if(!name||!amount){alert('Isi nama reward dan jumlahnya.');return}
+ data.rewards.unshift({name,amount,proof});
+ ['rewardName','rewardAmount','rewardProof'].forEach(id=>$(id).value='');persist();
+};
+render();
+if(window.ethereum){window.ethereum.on?.('accountsChanged',()=>{$('status').textContent='Akun berubah — tekan Hubungkan MetaMask untuk memperbarui'});window.ethereum.on?.('chainChanged',()=>{$('status').textContent='Jaringan berubah — tekan Hubungkan MetaMask untuk memperbarui'})}
 </script>
 </body>
 </html>
