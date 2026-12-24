@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0f">
+<title>WOLF AUTO MINER</title>
+<style>
+:root{color-scheme:dark;--bg:#090b0f;--panel:#121720;--line:#263140;--green:#9be15d;--muted:#9aa6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18241b 0,#090b0f 48%);color:#f3f6f8;font:16px system-ui,Arial,sans-serif;min-height:100vh}
+main{width:min(760px,92vw);margin:34px auto;padding-bottom:40px}.brand{display:flex;align-items:center;gap:13px;margin-bottom:25px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#c5f47a,#4f8d35);display:grid;place-items:center;color:#071006;font-size:25px;font-weight:900}.brand h1{font-size:22px;letter-spacing:1.5px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:1px}
+.card{background:rgba(18,23,32,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0003}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:13px}.value{font-size:26px;font-weight:750;overflow-wrap:anywhere}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;background:var(--green);color:#10170b;font-weight:800;padding:14px 18px;font-size:15px;cursor:pointer;width:100%;margin-top:15px}button.secondary{background:#263140;color:#f3f6f8}button:disabled{opacity:.55;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#0c1118;border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{display:block;font-size:18px;margin-top:6px}
+.notice{border-left:3px solid #e5b84b;background:#241f12;padding:14px;border-radius:8px;color:#f5e8c4;font-size:13px;line-height:1.55}.ok{color:var(--green)}.error{color:#ff9b9b}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px;line-height:1.6}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.value{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div class="logo">W</div>
+    <div><h1>WOLF AUTO MINER</h1><p>WALLET CONNECTION DASHBOARD</p></div>
+    <span class="pill" style="margin-left:auto">BETA</span>
+  </header>
+
+  <section class="card">
+    <div class="row"><div><div class="muted small">STATUS WALLET</div><div class="value" id="walletStatus">Belum terhubung</div></div><span class="pill" id="networkPill">Network: —</span></div>
+    <button id="connectBtn">Connect MetaMask</button>
+    <button class="secondary" id="switchBtn" hidden>Ganti ke Polygon</button>
+    <p class="muted small" id="walletAddress" style="overflow-wrap:anywhere;margin-bottom:0">Hubungkan wallet melalui browser MetaMask.</p>
+  </section>
+
+  <section class="grid">
+    <div class="stat"><span class="muted small">Saldo native token</span><strong id="balance">—</strong><span class="muted small" id="symbol">Belum tersedia</span></div>
+    <div class="stat"><span class="muted small">Status mining</span><strong class="error">Tidak aktif</strong><span class="muted small">Belum ada miner/pool terverifikasi</span></div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin:0 0 12px">Aktivitas WOLF</h3>
+    <div class="row small"><span class="muted">Koneksi wallet</span><span id="connectionState">Menunggu</span></div>
+    <div class="row small" style="margin-top:12px"><span class="muted">Jaringan</span><span id="networkName">Belum diketahui</span></div>
+    <div class="row small" style="margin-top:12px"><span class="muted">Hashrate</span><span>—</span></div>
+    <div class="row small" style="margin-top:12px"><span class="muted">Hasil mining</span><span>—</span></div>
+  </section>
+
+  <section class="card">
+    <div class="notice"><b>Penting — ini bukan mesin mining.</b><br>Halaman ini hanya menghubungkan MetaMask dan membaca alamat, jaringan, serta saldo publik. MetaMask tidak menambang crypto. Polygon juga tidak memakai mining Proof-of-Work. Jangan pernah memasukkan seed phrase/private key atau menyetujui transaksi yang tidak kamu pahami.</div>
+    <p class="muted small" style="line-height:1.6;margin-bottom:0">Koneksi hanya meminta izin melihat alamat wallet. Tidak ada transaksi, deposit, atau biaya yang diminta oleh halaman ini.</p>
+  </section>
+  <footer>WOLF AUTO MINER • Dashboard koneksi wallet<br>Jangan bagikan Secret Recovery Phrase kepada siapa pun.</footer>
+</main>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const polygon = {chainId:'0x89', chainName:'Polygon', nativeCurrency:{name:'POL',symbol:'POL',decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']};
+ const short = a => a ? a.slice(0,6)+'…'+a.slice(-4) : '';
+ const setStatus = (msg, cls='') => { $('walletStatus').textContent=msg; $('walletStatus').className='value '+cls; };
+ async function refresh(){
+   if(!window.ethereum) return;
+   const accounts=await window.ethereum.request({method:'eth_accounts'});
+   if(!accounts.length){setStatus('Belum terhubung');$('walletAddress').textContent='Hubungkan wallet melalui browser MetaMask.';$('balance').textContent='—';$('symbol').textContent='Belum tersedia';$('connectionState').textContent='Menunggu';return;}
+   const account=accounts[0], chainId=await window.ethereum.request({method:'eth_chainId'});
+   const network=chainId==='0x89'?'Polygon':chainId==='0x1'?'Ethereum Mainnet':'Chain ID '+parseInt(chainId,16);
+   const bal=await window.ethereum.request({method:'eth_getBalance',params:[account,'latest']});
+   const native=Number(BigInt(bal))/1e18;
+   setStatus('Terhubung','ok');$('walletAddress').textContent=account;$('networkPill').textContent='Network: '+network;$('networkName').textContent=network;$('balance').textContent=native.toFixed(6);$('symbol').textContent=chainId==='0x89'?'POL':'ETH';$('connectionState').textContent='Aktif';$('switchBtn').hidden=chainId==='0x89';
+ }
+ $('connectBtn').addEventListener('click',async()=>{
+   if(!window.ethereum){setStatus('MetaMask tidak terdeteksi','error');$('walletAddress').textContent='Buka halaman ini dari browser MetaMask di Android, atau instal MetaMask dari sumber resmi.';return;}
+   try{$('connectBtn').disabled=true;await window.ethereum.request({method:'eth_requestAccounts'});await refresh();}
+   catch(e){setStatus('Koneksi dibatalkan/gagal','error');$('walletAddress').textContent=e.message||'Permintaan koneksi tidak berhasil.';}
+   finally{$('connectBtn').disabled=false;}
+ });
+ $('switchBtn').addEventListener('click',async()=>{
+   if(!window.ethereum)return;
+   try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:polygon.chainId}]});}
+   catch(e){if(e.code===4902){try{await window.ethereum.request({method:'wallet_addEthereumChain',params:[polygon]});}catch(err){$('walletAddress').textContent=err.message;}}else{$('walletAddress').textContent=e.message||'Gagal mengganti jaringan.';}}
+   await refresh();
+ });
+ if(window.ethereum){window.ethereum.on?.('accountsChanged',refresh);window.ethereum.on?.('chainChanged',refresh);refresh().catch(()=>{});}
+})();
+</script>
+</body>
+</html>
